@@ -52,7 +52,7 @@ npm run release:zip
 
 Outputs: `dist/GLB-Reference-Renderer-v1.0.0-windows-x64.zip` and the matching `.zip.sha256` file. Keep the extracted folder intact; the executable needs its accompanying files. Packaging scripts target Windows x64; macOS and Linux distributions are not provided.
 
-To verify a downloaded archive, compare `Get-FileHash .\GLB-Reference-Renderer-v1.0.0-windows-x64.zip -Algorithm SHA256` with the published `.sha256` file.
+To verify a downloaded archive, compare `certutil -hashfile .\GLB-Reference-Renderer-v1.0.0-windows-x64.zip SHA256` with the published `.sha256` file.
 
 `npm test` runs the app hidden using its own renderer, generates animated/static GLB fixtures, exports MP4s, and checks codec, frame count, exact duration, changing animation frames, portrait output, overwrite, cancellation, offline restrictions, viewport proportions across formats and window sizes, output naming, and settings after a full restart. Tests use an isolated preferences folder. Tests require `ffprobe` on PATH; runtime does not.
 

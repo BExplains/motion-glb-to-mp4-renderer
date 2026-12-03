@@ -9,7 +9,10 @@ Copy-Item -LiteralPath (Join-Path $projectRoot 'README.md') -Destination (Join-P
 Copy-Item -LiteralPath (Join-Path $projectRoot 'LICENSE') -Destination (Join-Path $appRoot 'APP-LICENSE.txt')
 Copy-Item -LiteralPath (Join-Path $projectRoot 'THIRD-PARTY-NOTICES.md') -Destination (Join-Path $appRoot 'THIRD-PARTY-NOTICES.md')
 Compress-Archive -LiteralPath $appRoot -DestinationPath $archivePath -CompressionLevel Optimal -Force
-$hash = (Get-FileHash -LiteralPath $archivePath -Algorithm SHA256).Hash.ToLowerInvariant()
+$stream = [IO.File]::OpenRead($archivePath)
+$sha256 = [Security.Cryptography.SHA256]::Create()
+try { $hash = [BitConverter]::ToString($sha256.ComputeHash($stream)).Replace('-', '').ToLowerInvariant() }
+finally { $stream.Dispose(); $sha256.Dispose() }
 "$hash  $([IO.Path]::GetFileName($archivePath))" | Set-Content -LiteralPath "$archivePath.sha256" -Encoding ascii
 Write-Output "Portable release: $archivePath"
 Write-Output "SHA256: $hash"
