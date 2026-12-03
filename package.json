@@ -1,0 +1,29 @@
+{
+  "name": "glb-reference-renderer",
+  "version": "1.0.0",
+  "description": "Offline GLB animation to MP4 reference renderer",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/BExplains/motion-glb-to-mp4-renderer.git" },
+  "engines": { "node": ">=22.12.0" },
+  "main": "main.cjs",
+  "scripts": {
+    "build": "node build.cjs",
+    "start": "npm run build && electron .",
+    "package": "npm run build && node package.cjs",
+    "test": "npm run build && node tests/integration.cjs",
+    "release:zip": "npm run package && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/release-zip.ps1"
+  },
+  "private": true,
+  "dependencies": {
+    "ffmpeg-static": "^5.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.0",
+    "electron": "^45.4.1",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.65.1"
+  }
+}
